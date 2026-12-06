@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### LuckyRQ ###
+# Adjuntos subidos en desarrollo
+data/
+# Variables de entorno locales (usar .env.example como plantilla)
+.env
