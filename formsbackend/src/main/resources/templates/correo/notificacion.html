@@ -4,46 +4,34 @@
     <meta charset="UTF-8">
     <title th:text="${asunto}">Notificación LuckyRQ</title>
 </head>
-<body style="margin:0;padding:24px;background:#f3f5f8;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
-<table role="presentation" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:8px;overflow:hidden;">
+<body style="font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:11pt;color:#000000;">
+<p>Estimado(a) <span th:text="${destinatario}">usuario</span>:</p>
+
+<p th:text="${mensaje}">Mensaje</p>
+
+<table th:if="${codigo != null}" border="1" cellpadding="4" cellspacing="0"
+       style="border-collapse:collapse;border-color:#999999;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:10pt;">
     <tr>
-        <td style="background:#0f3a63;color:#ffffff;padding:16px 24px;font-size:18px;font-weight:bold;">
-            LuckyRQ · Portal de Requerimientos
-        </td>
+        <td style="background:#e7e6e6;"><b>Código</b></td>
+        <td th:text="${codigo}">RQ-0001</td>
     </tr>
     <tr>
-        <td style="padding:24px;">
-            <p style="margin-top:0;">Hola <strong th:text="${destinatario}">usuario</strong>,</p>
-            <h2 style="font-size:18px;color:#0f3a63;" th:text="${asunto}">Asunto</h2>
-            <p th:text="${mensaje}">Mensaje</p>
-
-            <table th:if="${codigo != null}" role="presentation" cellpadding="6"
-                   style="border-collapse:collapse;width:100%;margin-top:16px;font-size:14px;">
-                <tr style="background:#f3f5f8;">
-                    <td style="width:35%;"><strong>Código</strong></td>
-                    <td th:text="${codigo}">RQ-0001</td>
-                </tr>
-                <tr>
-                    <td><strong>Estado</strong></td>
-                    <td th:text="${estado}">PENDIENTE</td>
-                </tr>
-                <tr style="background:#f3f5f8;">
-                    <td><strong>Responsable</strong></td>
-                    <td th:text="${responsable}">Sin asignar</td>
-                </tr>
-                <tr th:if="${fechaInicio != null}">
-                    <td><strong>Fechas</strong></td>
-                    <td th:text="${#temporals.format(fechaInicio, 'dd/MM/yyyy') + ' al ' + #temporals.format(fechaFin, 'dd/MM/yyyy')}">
-                        01/01/2026 al 02/01/2026
-                    </td>
-                </tr>
-            </table>
-
-            <p style="margin-top:24px;font-size:12px;color:#6b7280;">
-                Este es un correo automático de LuckyRQ. Puede revisar el detalle completo en la plataforma.
-            </p>
-        </td>
+        <td style="background:#e7e6e6;"><b>Estado</b></td>
+        <td th:text="${estado}">PENDIENTE</td>
+    </tr>
+    <tr>
+        <td style="background:#e7e6e6;"><b>Responsable</b></td>
+        <td th:text="${responsable}">Sin asignar</td>
+    </tr>
+    <tr th:if="${fechaInicio != null}">
+        <td style="background:#e7e6e6;"><b>Fechas</b></td>
+        <td th:text="${#temporals.format(fechaInicio, 'dd/MM/yyyy') + ' al ' + #temporals.format(fechaFin, 'dd/MM/yyyy')}">01/01/2026 al 02/01/2026</td>
     </tr>
 </table>
+
+<p>Saludos,<br>
+LuckyRQ</p>
+
+<p style="font-size:8pt;color:#808080;">Este correo ha sido generado automáticamente, por favor no responder.</p>
 </body>
 </html>
