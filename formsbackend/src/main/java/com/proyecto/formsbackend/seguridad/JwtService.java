@@ -12,7 +12,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import java.util.Optional;
 
-/** Genera y valida los tokens JWT firmados con HMAC-SHA. */
 @Service
 public class JwtService {
 
@@ -38,7 +37,6 @@ public class JwtService {
         return new TokenGenerado(token, expira);
     }
 
-    /** Devuelve el correo del token, o vacío si el token es inválido o expiró. */
     public Optional<String> extraerEmail(String token) {
         try {
             return Optional.ofNullable(Jwts.parser()

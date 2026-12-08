@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
-/** Gestión de usuarios y roles por el coordinador (HU02). */
 @Service
 public class UsuarioService {
 

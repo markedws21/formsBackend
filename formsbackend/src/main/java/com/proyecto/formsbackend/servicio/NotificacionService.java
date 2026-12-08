@@ -15,11 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/**
- * Crea las notificaciones de la plataforma (HU16) y deja en cola los correos (HU12).
- * Los correos se envían después del commit, en segundo plano: si el servidor de correo falla,
- * la operación principal ya quedó guardada y el correo queda registrado para reintento.
- */
 @Service
 public class NotificacionService {
 
@@ -33,9 +28,6 @@ public class NotificacionService {
         this.eventos = eventos;
     }
 
-    // ---------------------------------------------------------------- eventos del negocio
-
-    /** Copia de la solicitud al analista si marcó "copia al correo" (HU03 CA3). */
     @Transactional
     public void registroRequerimiento(Requerimiento rq) {
         if (!rq.isCopiaCorreo()) {
@@ -47,7 +39,6 @@ public class NotificacionService {
         notificar(rq.getSolicitante(), rq, asunto, mensaje, true, false);
     }
 
-    /** Asignación del RQ: avisa al analista (HU10 CA3) y al desarrollador responsable. */
     @Transactional
     public void asignacion(Requerimiento rq, String observacion) {
         String detalle = "Responsable: " + rq.getResponsable().getNombreCompleto()
@@ -60,7 +51,6 @@ public class NotificacionService {
         notificar(rq.getResponsable(), rq, "Se le asignó " + rq.getCodigo(), detalle, true, true);
     }
 
-    /** Cambio de estado: avisa al analista por correo y en la plataforma (HU12 CA1). */
     @Transactional
     public void cambioEstado(Requerimiento rq, EstadoRequerimiento anterior, String observacion) {
         StringBuilder mensaje = new StringBuilder()
@@ -80,7 +70,6 @@ public class NotificacionService {
                 mensaje.toString(), true, true);
     }
 
-    /** Nuevo comentario: avisa a la otra parte (HU13 CA2). */
     @Transactional
     public void comentario(Requerimiento rq, Usuario autor, List<Usuario> destinatarios, String contenido) {
         String asunto = "Nuevo comentario en " + rq.getCodigo();
@@ -89,8 +78,6 @@ public class NotificacionService {
             notificar(destinatario, rq, asunto, mensaje, true, true);
         }
     }
-
-    // ---------------------------------------------------------------- campana de la plataforma
 
     @Transactional(readOnly = true)
     public List<NotificacionResponse> listar(UsuarioAutenticado actor, boolean soloNoLeidas) {
@@ -123,8 +110,6 @@ public class NotificacionService {
         return pendientes.size();
     }
 
-    // ---------------------------------------------------------------- interno
-
     private void notificar(Usuario destinatario, Requerimiento rq, String asunto, String mensaje,
                            boolean porCorreo, boolean enPlataforma) {
         String asuntoFinal = recortar(asunto, 200);
@@ -151,7 +136,6 @@ public class NotificacionService {
         return texto.length() <= max ? texto : texto.substring(0, max - 3) + "...";
     }
 
-    /** Evento con los IDs de correos recién creados; se procesa después del commit. */
     public record CorreosPendientesEvent(List<Long> notificacionIds) {
     }
 }

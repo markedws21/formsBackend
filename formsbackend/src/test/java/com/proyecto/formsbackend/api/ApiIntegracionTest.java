@@ -30,12 +30,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Pruebas de integración de la API completa (seguridad + controladores + servicios + Flyway sobre H2).
- * Usa los datos demo de db/demo. Cada prueba se revierte al terminar (@Transactional).
- * IDs demo: RQ-0001 = 1 (analista1, pendiente), RQ-0002 = 2 (analista1, en proceso con dev1),
- * INC-0001 = 3 (analista2, pendiente). dev1 = id 4, dev2 = id 5.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -81,8 +75,6 @@ class ApiIntegracionTest {
                 .param("copiaCorreo", "true");
         return builder;
     }
-
-    // ------------------------------------------------------------ HU01 login
 
     @Test
     void cp01LoginValidoDevuelveTokenYRol() throws Exception {
@@ -141,8 +133,6 @@ class ApiIntegracionTest {
                 .andExpect(jsonPath("$.estado").value(405));
     }
 
-    // ------------------------------------------------------------ HU02 usuarios
-
     @Test
     void cp03CrearUsuarioConCorreoDuplicadoDevuelve409() throws Exception {
         mvc.perform(como(COORDINADOR, post("/api/usuarios"))
@@ -182,8 +172,6 @@ class ApiIntegracionTest {
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[*].rol", everyItem(is("DESARROLLADOR"))));
     }
-
-    // ------------------------------------------------------------ HU03 / HU04 registro
 
     @Test
     void cp04RegistrarRqConAdjuntoCreaCodigoCorrelativoEnPendiente() throws Exception {
@@ -245,8 +233,6 @@ class ApiIntegracionTest {
                 .andExpect(status().isForbidden());
     }
 
-    // ------------------------------------------------------------ HU05 / HU06 / HU07 / HU08
-
     @Test
     void cp07AnalistaVeSoloSusRequerimientos() throws Exception {
         mvc.perform(como(ANALISTA2, get("/api/requerimientos/mis-rq")))
@@ -297,8 +283,6 @@ class ApiIntegracionTest {
                 .andExpect(header().string(HttpHeaders.CONTENT_DISPOSITION, containsString("historico-rq.xlsx")));
     }
 
-    // ------------------------------------------------------------ HU09 bandeja
-
     @Test
     void cp09AnalistaNoAccedeALaBandeja() throws Exception {
         mvc.perform(como(ANALISTA1, get("/api/requerimientos")))
@@ -325,12 +309,47 @@ class ApiIntegracionTest {
     }
 
     @Test
+    void bandejaFiltraRequerimientosSinAsignar() throws Exception {
+        mvc.perform(como(COORDINADOR, get("/api/requerimientos").param("sinAsignar", "true")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElementos").value(2))
+                .andExpect(jsonPath("$.contenido[0].responsable").doesNotExist())
+                .andExpect(jsonPath("$.contenido[1].responsable").doesNotExist());
+
+        mvc.perform(como(COORDINADOR, get("/api/requerimientos")
+                        .param("sinAsignar", "true").param("responsableId", "4")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.mensaje").value("No se puede filtrar por responsable y sin asignar a la vez."));
+    }
+
+    @Test
+    void resumenDeLaBandejaCuentaPorEstadoYSinAsignar() throws Exception {
+        mvc.perform(como(DEV1, get("/api/requerimientos/resumen")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(3))
+                .andExpect(jsonPath("$.sinAsignar").value(2))
+                .andExpect(jsonPath("$.porEstado.PENDIENTE").value(2))
+                .andExpect(jsonPath("$.porEstado.EN_PROCESO").value(1))
+                .andExpect(jsonPath("$.porEstado.VALIDACION").value(0))
+                .andExpect(jsonPath("$.porEstado.TERMINADO").value(0))
+                .andExpect(jsonPath("$.porEstado.CANCELADO").value(0));
+
+        mvc.perform(como(COORDINADOR, get("/api/requerimientos/resumen")
+                        .param("responsableId", "4").param("tipo", "RQ")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(1))
+                .andExpect(jsonPath("$.porEstado.EN_PROCESO").value(1))
+                .andExpect(jsonPath("$.sinAsignar").value(1));
+
+        mvc.perform(como(ANALISTA1, get("/api/requerimientos/resumen")))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void ordenarPorCampoInexistenteDevuelve400() throws Exception {
         mvc.perform(como(COORDINADOR, get("/api/requerimientos").param("sort", "noExiste")))
                 .andExpect(status().isBadRequest());
     }
-
-    // ------------------------------------------------------------ HU10 / HU11 / HU12
 
     @Test
     void cp10AsignarConFechaFinMenorAInicioDevuelve400() throws Exception {
@@ -356,7 +375,6 @@ class ApiIntegracionTest {
                 .andExpect(jsonPath("$.estado").value("EN_PROCESO"))
                 .andExpect(jsonPath("$.historial", hasSize(2)));
 
-        // El analista recibe la notificación en la plataforma.
         mvc.perform(como(ANALISTA1, get("/api/notificaciones/no-leidas/contador")))
                 .andExpect(jsonPath("$.noLeidas").value(1));
     }
@@ -409,8 +427,6 @@ class ApiIntegracionTest {
                 .andExpect(status().isBadRequest());
     }
 
-    // ------------------------------------------------------------ HU13 / HU16 comentarios y notificaciones
-
     @Test
     void comentarioNotificaAlResponsableYSeMarcaLeida() throws Exception {
         mvc.perform(como(ANALISTA1, post("/api/requerimientos/2/comentarios"))
@@ -442,8 +458,6 @@ class ApiIntegracionTest {
                         .content("{\"contenido\":\"  \"}"))
                 .andExpect(status().isBadRequest());
     }
-
-    // ------------------------------------------------------------ HU14 / HU15
 
     @Test
     void indicadoresDelCoordinador() throws Exception {
@@ -481,7 +495,6 @@ class ApiIntegracionTest {
         mvc.perform(como(ANALISTA1, formularioRq()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.mensaje", containsString("desactivado")));
-        // Se conserva en los RQ históricos.
         mvc.perform(como(ANALISTA1, get("/api/requerimientos/1")))
                 .andExpect(jsonPath("$.pais.nombre").value("Perú"));
     }
@@ -499,8 +512,6 @@ class ApiIntegracionTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.activo").value(true));
     }
-
-    // ------------------------------------------------------------ formato uniforme de errores
 
     @Test
     void jsonMalformadoDevuelve400() throws Exception {

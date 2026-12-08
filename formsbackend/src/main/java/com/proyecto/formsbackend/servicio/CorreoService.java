@@ -23,7 +23,6 @@ import java.time.LocalDateTime;
 import java.util.EnumSet;
 import java.util.List;
 
-/** Envía por SMTP los correos registrados en NOTIFICACION, con plantilla HTML Thymeleaf (HU12). */
 @Service
 public class CorreoService {
 
@@ -46,10 +45,6 @@ public class CorreoService {
         return config.habilitado() && mailSender.getIfAvailable() != null;
     }
 
-    /**
-     * Intenta enviar un correo. Si falla, lo marca FALLIDO para reintentarlo más tarde;
-     * nunca propaga el error, para no afectar la operación que generó la notificación.
-     */
     @Transactional
     public void enviar(Long notificacionId) {
         if (!habilitado()) {
@@ -77,7 +72,6 @@ public class CorreoService {
         }
     }
 
-    /** IDs de correos pendientes o fallidos que aún tienen intentos disponibles. */
     @Transactional(readOnly = true)
     public List<Long> pendientesDeReintento() {
         return notificacionRepository.findByCanalAndEstadoEnvioInAndIntentosLessThanAndFechaCreacionBefore(

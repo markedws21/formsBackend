@@ -33,7 +33,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Envío de correos y registro de fallos para reintento (HU12 CA1 y CA2). */
 class CorreoServiceTest {
 
     private final NotificacionRepository repositorio = mock(NotificacionRepository.class);

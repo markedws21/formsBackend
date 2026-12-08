@@ -11,11 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Cálculo de la posición en la cola de atención (HU06).
- * La cola la forman los RQ PENDIENTES, ordenados por prioridad (ALTA, MEDIA, BAJA, sin prioridad al final),
- * luego por fecha de registro (el más antiguo primero) y por ID para desempatar.
- */
 @Service
 public class ColaService {
 
@@ -30,13 +25,11 @@ public class ColaService {
         this.requerimientoRepository = requerimientoRepository;
     }
 
-    /** Posiciones de todos los RQ pendientes, consultando la base de datos. */
     @Transactional(readOnly = true)
     public Map<Long, PosicionCola> calcularActual() {
         return calcular(requerimientoRepository.findByEstado(EstadoRequerimiento.PENDIENTE));
     }
 
-    /** Calcula las posiciones de una lista de RQ; ignora los que no están pendientes. */
     public Map<Long, PosicionCola> calcular(List<Requerimiento> requerimientos) {
         List<Requerimiento> cola = requerimientos.stream()
                 .filter(r -> r.getEstado() == EstadoRequerimiento.PENDIENTE)
@@ -49,7 +42,6 @@ public class ColaService {
         return posiciones;
     }
 
-    /** Posición 1-based dentro de una cola de {@code total} elementos, p. ej. "2 de 7". */
     public record PosicionCola(int posicion, int total) {
 
         @Override

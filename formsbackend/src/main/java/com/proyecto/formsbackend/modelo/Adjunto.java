@@ -2,7 +2,6 @@ package com.proyecto.formsbackend.modelo;
 
 import jakarta.persistence.*;
 
-/** Metadatos del archivo; el contenido se guarda en el almacén de archivos (disco/volumen). */
 @Entity
 @Table(name = "adjunto")
 public class Adjunto {
@@ -18,7 +17,6 @@ public class Adjunto {
     @Column(name = "nombre_archivo", nullable = false, length = 255)
     private String nombreArchivo;
 
-    /** Ruta relativa dentro del directorio de adjuntos. */
     @Column(nullable = false, length = 500)
     private String ruta;
 

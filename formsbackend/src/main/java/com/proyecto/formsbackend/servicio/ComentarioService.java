@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
-/** Comentarios entre el analista y el equipo (HU13). */
 @Service
 public class ComentarioService {
 
@@ -54,10 +53,6 @@ public class ComentarioService {
         return ComentarioResponse.desdeEntidad(comentario);
     }
 
-    /**
-     * "La otra parte" (HU13 CA2): si comenta el analista se avisa al responsable
-     * (o a los coordinadores si aún no hay responsable); si comenta el equipo se avisa al analista.
-     */
     private List<Usuario> destinatarios(Requerimiento rq, Usuario autor) {
         if (rq.esSolicitante(autor.getId())) {
             if (rq.getResponsable() != null) {

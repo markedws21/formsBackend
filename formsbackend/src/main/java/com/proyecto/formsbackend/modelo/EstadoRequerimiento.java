@@ -3,15 +3,6 @@ package com.proyecto.formsbackend.modelo;
 import java.util.EnumSet;
 import java.util.Set;
 
-/**
- * Máquina de estados del requerimiento.
- * <pre>
- * PENDIENTE  -> EN_PROCESO | CANCELADO
- * EN_PROCESO -> VALIDACION | CANCELADO
- * VALIDACION -> TERMINADO  | EN_PROCESO (observado) | CANCELADO
- * TERMINADO y CANCELADO son estados finales.
- * </pre>
- */
 public enum EstadoRequerimiento {
     PENDIENTE,
     EN_PROCESO,

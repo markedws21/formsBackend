@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Adjuntos de los RQ: validación, guardado y descarga (HU04). */
 @Service
 public class AdjuntoService {
 
@@ -35,7 +34,6 @@ public class AdjuntoService {
                 .map(e -> e.toLowerCase(Locale.ROOT)).toList();
     }
 
-    /** Valida todos los archivos antes de guardar nada (HU04 CA2). Las partes vacías se ignoran. */
     public void validar(List<MultipartFile> archivos) {
         for (MultipartFile archivo : noVacios(archivos)) {
             String nombre = nombreLimpio(archivo);

@@ -11,7 +11,6 @@ public enum Prioridad {
         this.orden = orden;
     }
 
-    /** Menor valor = se atiende antes. */
     public int getOrden() {
         return orden;
     }

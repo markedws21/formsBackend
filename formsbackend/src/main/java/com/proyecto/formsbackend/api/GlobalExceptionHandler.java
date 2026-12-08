@@ -34,17 +34,10 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
 
-/**
- * Convierte cualquier error en un {@link ErrorResponse} con el código HTTP correcto.
- * Extiende ResponseEntityExceptionHandler para que los errores propios de Spring MVC
- * (405, 415, 413, 400 de parámetros, 404 de ruta...) conserven su código en vez de acabar en 500.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-
-    // ----------------------------------------------------------- excepciones del negocio
 
     @ExceptionHandler(RecursoNoEncontradoException.class)
     public ResponseEntity<Object> noEncontrado(RecursoNoEncontradoException ex) {
@@ -76,8 +69,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return respuesta(HttpStatus.FORBIDDEN, ex.getMessage());
     }
 
-    // ----------------------------------------------------------- seguridad
-
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<Object> noAutenticado(AuthenticationException ex) {
         return respuesta(HttpStatus.UNAUTHORIZED, "Debe iniciar sesión o su sesión expiró.");
@@ -88,9 +79,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return respuesta(HttpStatus.FORBIDDEN, "No tiene permisos para realizar esta operación.");
     }
 
-    // ----------------------------------------------------------- datos
-
-    /** Respaldo ante carreras: p. ej. dos altas simultáneas con el mismo correo o nombre único. */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Object> integridad(DataIntegrityViolationException ex) {
         log.warn("Violación de integridad: {}", ex.getMostSpecificCause().getMessage());
@@ -107,14 +95,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return respuesta(HttpStatus.BAD_REQUEST, "El parámetro '" + ex.getName() + "' tiene un valor no válido.");
     }
 
-    /** Último recurso: se registra completo en el log y al cliente no se le exponen detalles internos. */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> errorGeneral(Exception ex) {
         log.error("Error no controlado", ex);
         return respuesta(HttpStatus.INTERNAL_SERVER_ERROR, "Ocurrió un error interno al procesar la solicitud.");
     }
-
-    // ----------------------------------------------------------- errores de Spring MVC
 
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
@@ -140,7 +125,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return respuesta(HttpStatus.BAD_REQUEST, mensaje.isBlank() ? "Los datos enviados no son válidos." : mensaje);
     }
 
-    /** Punto común de los demás errores de Spring MVC: conserva el código HTTP y traduce el mensaje. */
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body, HttpHeaders headers,
                                                              HttpStatusCode statusCode, WebRequest request) {

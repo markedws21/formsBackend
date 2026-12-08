@@ -7,10 +7,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-/**
- * Campos del formulario "Registrar nuevo requerimiento" (HU03).
- * Se envían como multipart/form-data junto con los archivos adjuntos (HU04).
- */
 @Schema(description = "Datos del formulario de registro de RQ o incidencia")
 public record RequerimientoRequest(
         @Schema(example = "RQ", requiredMode = Schema.RequiredMode.REQUIRED)

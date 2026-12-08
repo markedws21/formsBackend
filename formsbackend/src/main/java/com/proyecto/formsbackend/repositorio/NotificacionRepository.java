@@ -24,7 +24,6 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, Long
 
     Optional<Notificacion> findByIdAndUsuarioId(Long id, Long usuarioId);
 
-    /** Correos pendientes o fallidos que aún pueden reintentarse. */
     List<Notificacion> findByCanalAndEstadoEnvioInAndIntentosLessThanAndFechaCreacionBefore(
             CanalNotificacion canal, Collection<EstadoEnvio> estados, int maxIntentos, LocalDateTime antesDe);
 }

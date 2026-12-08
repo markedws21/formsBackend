@@ -14,10 +14,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
-/**
- * Lee el header "Authorization: Bearer ..." y, si el token es válido y el usuario sigue activo,
- * autentica la petición. Si no, la deja pasar sin autenticar y Spring Security responde 401.
- */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -54,7 +50,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             autenticacion.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             SecurityContextHolder.getContext().setAuthentication(autenticacion);
         } catch (UsernameNotFoundException ex) {
-            // Token de un usuario que ya no existe: se trata como no autenticado.
         }
     }
 }

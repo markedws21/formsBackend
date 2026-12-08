@@ -10,11 +10,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import java.util.List;
 
-/**
- * Documentación Swagger en /swagger-ui.html. Para probar endpoints protegidos:
- * 1) POST /api/auth/login, 2) copiar el token, 3) botón "Authorize".
- * No se fija la URL del servidor: Swagger usa el host desde el que se abre.
- */
 @Configuration
 public class OpenApiConfig {
 

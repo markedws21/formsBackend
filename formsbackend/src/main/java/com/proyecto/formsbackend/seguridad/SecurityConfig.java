@@ -49,7 +49,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(RUTAS_PUBLICAS).permitAll()
                         .anyRequest().authenticated())
-                // 401 y 403 se responden con el mismo formato JSON que el resto de errores.
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, e) ->
                                 resolver.resolveException(request, response, null, e))
@@ -59,7 +58,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /** El filtro solo debe ejecutarse dentro de la cadena de Spring Security, no como filtro global. */
     @Bean
     public FilterRegistrationBean<JwtAuthenticationFilter> registroFiltroJwt(JwtAuthenticationFilter filtro) {
         FilterRegistrationBean<JwtAuthenticationFilter> registro = new FilterRegistrationBean<>(filtro);

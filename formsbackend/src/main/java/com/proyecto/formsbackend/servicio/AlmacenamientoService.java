@@ -14,7 +14,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
-/** Almacén de archivos en disco (en Docker, un volumen). Guarda los adjuntos con nombre aleatorio. */
 @Service
 public class AlmacenamientoService {
 
@@ -24,11 +23,6 @@ public class AlmacenamientoService {
         this.base = Path.of(propiedades.archivos().directorio()).toAbsolutePath().normalize();
     }
 
-    /**
-     * Guarda el archivo en {@code <base>/<carpeta>/<uuid>.<extension>}.
-     *
-     * @return ruta relativa a la carpeta base, para guardarla en la tabla ADJUNTO
-     */
     public String guardar(MultipartFile archivo, String carpeta, String extension) {
         String relativa = carpeta + "/" + UUID.randomUUID() + "." + extension;
         Path destino = resolver(relativa);
@@ -49,7 +43,6 @@ public class AlmacenamientoService {
         return new FileSystemResource(archivo);
     }
 
-    /** Impide rutas que salgan de la carpeta base (por ejemplo con "../"). */
     private Path resolver(String rutaRelativa) {
         Path ruta = base.resolve(rutaRelativa).normalize();
         if (!ruta.startsWith(base)) {

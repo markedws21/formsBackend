@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.OptionalDouble;
 
-/** Indicadores del dashboard del coordinador (HU14). */
 @Service
 public class ReporteService {
 
@@ -35,14 +34,10 @@ public class ReporteService {
         this.historialRepository = historialRepository;
     }
 
-    /**
-     * @param desde  fecha de registro inicial (inclusive), opcional
-     * @param hasta  fecha de registro final (inclusive), opcional
-     * @param paisId país, opcional
-     */
     @Transactional(readOnly = true)
     public IndicadoresResponse indicadores(LocalDate desde, LocalDate hasta, Integer paisId) {
-        FiltroRequerimiento filtro = new FiltroRequerimiento(null, null, null, paisId, null, null, desde, hasta, null);
+        FiltroRequerimiento filtro = new FiltroRequerimiento(null, null, null, paisId, null, null, desde, hasta, null,
+                false);
         List<Requerimiento> lista = requerimientoRepository.findAll(RequerimientoSpecs.filtrar(filtro), Sort.by("id"));
 
         Map<EstadoRequerimiento, Long> porEstado = new EnumMap<>(EstadoRequerimiento.class);
@@ -52,7 +47,6 @@ public class ReporteService {
         return new IndicadoresResponse(lista.size(), porEstado, tiempoPromedio(lista), carga(lista));
     }
 
-    /** Días promedio entre el registro y el paso a TERMINADO, redondeado a un decimal. */
     private Double tiempoPromedio(List<Requerimiento> lista) {
         Map<Long, Requerimiento> terminados = new LinkedHashMap<>();
         lista.stream().filter(r -> r.getEstado() == EstadoRequerimiento.TERMINADO)

@@ -2,10 +2,6 @@ package com.proyecto.formsbackend.modelo;
 
 import jakarta.persistence.*;
 
-/**
- * Base común de los catálogos del formulario (país, dirección, gerente IC, cuenta y canal).
- * Un elemento desactivado deja de ofrecerse en el formulario, pero se conserva en los RQ históricos.
- */
 @MappedSuperclass
 public abstract class Catalogo {
 

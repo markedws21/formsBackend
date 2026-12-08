@@ -46,12 +46,17 @@ Para borrar la BD y empezar de cero: `docker compose down -v`.
 
 Contraseña de todos: **`Lucky2026!`**
 
-| Correo | Rol |
-|---|---|
-| coordinador@luckyrq.test | COORDINADOR |
-| analista1@luckyrq.test, analista2@luckyrq.test | ANALISTA |
-| dev1@luckyrq.test, dev2@luckyrq.test | DESARROLLADOR |
-| inactivo@luckyrq.test | ANALISTA desactivado (para probar HU02 CA3) |
+| Correo | Nombre | Rol |
+|---|---|---|
+| coordinador@luckyrq.test | Mark Edward Espinoza Rojas | COORDINADOR |
+| analista1@luckyrq.test | Mark Analista | ANALISTA |
+| analista2@luckyrq.test | Joseph Villena | ANALISTA |
+| dev1@luckyrq.test | Julian Desarrollador | DESARROLLADOR |
+| dev2@luckyrq.test | Roberto Reginaldo | DESARROLLADOR |
+| dev3@luckyrq.test | pruebaxdxdx Inactiva | ANALISTA desactivado (para probar HU02 CA3) |
+
+La BD arranca sin RQ: el primero que se registre será `RQ-0001` / `INC-0001`.
+Las pruebas automáticas usan los RQ de ejemplo de `V100` (aplican Flyway solo hasta esa versión).
 
 En Swagger: `POST /api/auth/login` → copiar `token` → botón **Authorize**.
 
@@ -105,7 +110,8 @@ src/main/resources
 | POST (multipart) | `/api/requerimientos` | Analista | HU03, HU04 |
 | GET | `/api/requerimientos/mis-rq` | Analista | HU05, HU06, HU07 |
 | GET | `/api/requerimientos/mis-rq/exportar` | Analista | HU07 |
-| GET | `/api/requerimientos` (paginado, filtros) | Coord. / Dev. | HU09 |
+| GET | `/api/requerimientos` (paginado, filtros, `sinAsignar`) | Coord. / Dev. | HU09 |
+| GET | `/api/requerimientos/resumen` (cantidades por estado) | Coord. / Dev. | HU09 |
 | GET | `/api/requerimientos/{id}` | Todos (según permisos) | HU08 |
 | PUT | `/api/requerimientos/{id}/asignacion` | Coordinador | HU10 |
 | PATCH | `/api/requerimientos/{id}/estado` | Coord. / Dev. | HU11, HU12 |

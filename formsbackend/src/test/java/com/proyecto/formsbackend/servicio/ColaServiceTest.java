@@ -15,7 +15,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-/** Cálculo de la posición en cola (HU06, CP08). */
 class ColaServiceTest {
 
     private final RequerimientoRepository repositorio = mock(RequerimientoRepository.class);
@@ -30,7 +29,6 @@ class ColaServiceTest {
 
     @Test
     void ordenaPorPrioridadYLuegoPorFechaDeRegistro() {
-        // Las fechas de registro crecen con el id: 1 es el más antiguo.
         Requerimiento sinPrioridadAntiguo = rq(1, null);
         Requerimiento bajaAntigua = rq(2, Prioridad.BAJA);
         Requerimiento altaReciente = rq(5, Prioridad.ALTA);

@@ -14,7 +14,6 @@ import java.io.UncheckedIOException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/** Exporta el histórico del analista a Excel con Apache POI (HU07 CA2). */
 @Service
 public class ExportacionService {
 
@@ -62,7 +61,6 @@ public class ExportacionService {
                 row.createCell(c++).setCellValue(r.getFechaRegistro().format(FECHA_HORA));
                 row.createCell(c).setCellValue(r.getDescripcion());
             }
-            // Anchos fijos: autoSizeColumn requiere fuentes del sistema que no existen en contenedores mínimos.
             for (int i = 0; i < COLUMNAS.length - 1; i++) {
                 hoja.setColumnWidth(i, 18 * 256);
             }

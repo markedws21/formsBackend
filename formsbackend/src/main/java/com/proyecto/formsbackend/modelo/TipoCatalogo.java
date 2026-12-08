@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.Function;
 
-/** Catálogos administrables y su nombre en la ruta /api/catalogos/{tipo} (HU15). */
 public enum TipoCatalogo {
     PAISES("paises", "país", Pais::new),
     DIRECCIONES("direcciones", "dirección", Direccion::new),

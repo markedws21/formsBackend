@@ -12,7 +12,6 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 
-/** Validación de adjuntos (HU04 CA2). */
 class AdjuntoServiceTest {
 
     private final AppProperties propiedades = new AppProperties(null,

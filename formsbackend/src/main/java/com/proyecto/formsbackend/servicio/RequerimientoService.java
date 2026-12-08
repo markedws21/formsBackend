@@ -9,6 +9,7 @@ import com.proyecto.formsbackend.api.dto.PaginaResponse;
 import com.proyecto.formsbackend.api.dto.RequerimientoDetalleResponse;
 import com.proyecto.formsbackend.api.dto.RequerimientoRequest;
 import com.proyecto.formsbackend.api.dto.RequerimientoResumenResponse;
+import com.proyecto.formsbackend.api.dto.ResumenBandejaResponse;
 import com.proyecto.formsbackend.excepcion.DatosInvalidosException;
 import com.proyecto.formsbackend.excepcion.RecursoNoEncontradoException;
 import com.proyecto.formsbackend.excepcion.ReglaNegocioException;
@@ -41,10 +42,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Ciclo de vida del requerimiento: registro (HU03), seguimiento del analista (HU05, HU06, HU07),
- * detalle (HU08), bandeja (HU09), asignación (HU10) y cambios de estado (HU11).
- */
 @Service
 public class RequerimientoService {
 
@@ -80,8 +77,6 @@ public class RequerimientoService {
         this.permisos = permisos;
     }
 
-    // ------------------------------------------------------------------ HU03 / HU04
-
     @Transactional
     public RequerimientoDetalleResponse registrar(RequerimientoRequest request, List<MultipartFile> archivos,
                                                   UsuarioAutenticado actor) {
@@ -103,14 +98,11 @@ public class RequerimientoService {
         return detalle(rq);
     }
 
-    /** Siguiente código del tipo (RQ-0001, INC-0001), con la fila del correlativo bloqueada. */
     String generarCodigo(TipoRequerimiento tipo) {
         var correlativo = correlativoRepository.bloquearPorTipo(tipo.name())
                 .orElseThrow(() -> new IllegalStateException("Falta el correlativo para el tipo " + tipo));
         return String.format("%s-%04d", tipo.getPrefijo(), correlativo.siguiente());
     }
-
-    // ------------------------------------------------------------------ HU05 / HU06 / HU07
 
     @Transactional(readOnly = true)
     public MisRequerimientosResponse misRequerimientos(FiltroRequerimiento filtro, UsuarioAutenticado actor) {
@@ -127,16 +119,10 @@ public class RequerimientoService {
         return new MisRequerimientosResponse(resumen, filtrados);
     }
 
-    /**
-     * RQ del analista con los filtros del histórico, para exportarlos a Excel (HU07 CA2).
-     * Las relaciones que usa la exportación llegan cargadas por el @EntityGraph del repositorio.
-     */
     @Transactional(readOnly = true)
     public List<Requerimiento> historicoParaExportar(FiltroRequerimiento filtro, UsuarioAutenticado actor) {
         return buscar(filtro.conSolicitante(actor.id()));
     }
-
-    // ------------------------------------------------------------------ HU09
 
     @Transactional(readOnly = true)
     public PaginaResponse<RequerimientoResumenResponse> bandeja(FiltroRequerimiento filtro, Pageable pageable) {
@@ -145,7 +131,19 @@ public class RequerimientoService {
         return PaginaResponse.de(pagina, r -> resumen(r, cola));
     }
 
-    // ------------------------------------------------------------------ HU08
+    @Transactional(readOnly = true)
+    public ResumenBandejaResponse resumenBandeja(FiltroRequerimiento filtro) {
+        Map<EstadoRequerimiento, Long> porEstado = new EnumMap<>(EstadoRequerimiento.class);
+        long total = 0;
+        for (EstadoRequerimiento estado : EstadoRequerimiento.values()) {
+            long cantidad = requerimientoRepository.count(RequerimientoSpecs.filtrar(filtro.conEstado(estado)));
+            porEstado.put(estado, cantidad);
+            total += cantidad;
+        }
+        long sinAsignar = requerimientoRepository.count(
+                RequerimientoSpecs.filtrar(filtro.conEstado(null).soloSinAsignar()));
+        return new ResumenBandejaResponse(porEstado, total, sinAsignar);
+    }
 
     @Transactional(readOnly = true)
     public RequerimientoDetalleResponse detalle(Long id, UsuarioAutenticado actor) {
@@ -153,8 +151,6 @@ public class RequerimientoService {
         permisos.verificarLectura(rq, actor);
         return detalle(rq);
     }
-
-    // ------------------------------------------------------------------ HU04 (adjuntos de un RQ existente)
 
     @Transactional
     public List<AdjuntoResponse> agregarAdjuntos(Long id, List<MultipartFile> archivos, UsuarioAutenticado actor) {
@@ -171,8 +167,6 @@ public class RequerimientoService {
         permisos.verificarLectura(obtener(id), actor);
         return adjuntoService.descargar(id, adjuntoId);
     }
-
-    // ------------------------------------------------------------------ HU10
 
     @Transactional
     public RequerimientoDetalleResponse asignar(Long id, AsignacionRequest request, UsuarioAutenticado actor) {
@@ -206,8 +200,6 @@ public class RequerimientoService {
         return detalle(rq);
     }
 
-    // ------------------------------------------------------------------ HU11 / HU12
-
     @Transactional
     public RequerimientoDetalleResponse cambiarEstado(Long id, CambioEstadoRequest request, UsuarioAutenticado actor) {
         Requerimiento rq = obtener(id);
@@ -221,7 +213,6 @@ public class RequerimientoService {
         return detalle(rq);
     }
 
-    /** Aplica las reglas de la máquina de estados (HU11 CA2). */
     void validarTransicion(Requerimiento rq, EstadoRequerimiento destino) {
         EstadoRequerimiento actual = rq.getEstado();
         if (actual == destino) {
@@ -238,8 +229,6 @@ public class RequerimientoService {
             throw new ReglaNegocioException("Debe asignar un responsable antes de pasar el requerimiento a " + destino + ".");
         }
     }
-
-    // ------------------------------------------------------------------ apoyo
 
     @Transactional(readOnly = true)
     public Requerimiento obtener(Long id) {

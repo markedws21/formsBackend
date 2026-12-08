@@ -5,10 +5,6 @@ import com.proyecto.formsbackend.modelo.Plataforma;
 import com.proyecto.formsbackend.modelo.TipoRequerimiento;
 import java.time.LocalDate;
 
-/**
- * Criterios opcionales para buscar requerimientos (bandeja, "Mis RQ", histórico, reportes).
- * Un campo en null significa "sin filtrar por ese criterio".
- */
 public record FiltroRequerimiento(
         EstadoRequerimiento estado,
         TipoRequerimiento tipo,
@@ -18,14 +14,26 @@ public record FiltroRequerimiento(
         Long solicitanteId,
         LocalDate desde,
         LocalDate hasta,
-        String codigo
+        String codigo,
+        boolean sinAsignar
 ) {
 
     public static FiltroRequerimiento vacio() {
-        return new FiltroRequerimiento(null, null, null, null, null, null, null, null, null);
+        return new FiltroRequerimiento(null, null, null, null, null, null, null, null, null, false);
     }
 
     public FiltroRequerimiento conSolicitante(Long id) {
-        return new FiltroRequerimiento(estado, tipo, plataforma, paisId, responsableId, id, desde, hasta, codigo);
+        return new FiltroRequerimiento(estado, tipo, plataforma, paisId, responsableId, id, desde, hasta, codigo,
+                sinAsignar);
+    }
+
+    public FiltroRequerimiento conEstado(EstadoRequerimiento nuevoEstado) {
+        return new FiltroRequerimiento(nuevoEstado, tipo, plataforma, paisId, responsableId, solicitanteId, desde,
+                hasta, codigo, sinAsignar);
+    }
+
+    public FiltroRequerimiento soloSinAsignar() {
+        return new FiltroRequerimiento(estado, tipo, plataforma, paisId, null, solicitanteId, desde, hasta, codigo,
+                true);
     }
 }

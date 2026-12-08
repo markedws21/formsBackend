@@ -13,14 +13,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 
-/** Inicio de sesión con correo y contraseña (HU01). */
 @Service
 public class AuthService {
 
     static final String MENSAJE_CREDENCIALES = "Usuario o contraseña incorrectos.";
     static final String MENSAJE_DESACTIVADO = "El usuario está desactivado. Comuníquese con el coordinador.";
 
-    /** Hash de relleno para que un correo inexistente tarde lo mismo que una contraseña errónea. */
     private static final String HASH_RELLENO = "$2a$10$VW8GCpY8/PtzRRtBHIGV6OYtxBo.N8nsxmiStBHyS8AmC.l8nmtHK";
 
     private final UsuarioRepository usuarioRepository;
@@ -43,7 +41,6 @@ public class AuthService {
             throw new CredencialesInvalidasException(MENSAJE_CREDENCIALES);
         }
         Usuario usuario = encontrado.get();
-        // Solo se informa la desactivación a quien conoce la contraseña.
         if (!usuario.isActivo()) {
             throw new CredencialesInvalidasException(MENSAJE_DESACTIVADO);
         }

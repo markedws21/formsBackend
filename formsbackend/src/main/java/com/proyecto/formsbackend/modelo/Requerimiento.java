@@ -113,7 +113,6 @@ public class Requerimiento {
         fechaActualizacion = LocalDateTime.now();
     }
 
-    /** Registra la planificación del coordinador (HU10). */
     public void planificar(Usuario responsable, Prioridad prioridad, Integer diasDesarrollo,
                            LocalDate fechaInicio, LocalDate fechaFin) {
         this.responsable = responsable;

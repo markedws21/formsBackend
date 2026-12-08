@@ -14,7 +14,6 @@ import java.util.List;
 public interface RequerimientoRepository extends JpaRepository<Requerimiento, Long>,
         JpaSpecificationExecutor<Requerimiento> {
 
-    // Las relaciones que se muestran en los listados se cargan en la misma consulta (evita N+1).
     @Override
     @EntityGraph(attributePaths = {"pais", "direccion", "gerenteIc", "cuenta", "canal", "solicitante", "responsable"})
     Page<Requerimiento> findAll(Specification<Requerimiento> spec, Pageable pageable);

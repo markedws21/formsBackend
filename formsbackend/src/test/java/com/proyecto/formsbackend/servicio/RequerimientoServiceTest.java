@@ -37,7 +37,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Reglas de negocio del requerimiento: código, asignación y máquina de estados. */
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class RequerimientoServiceTest {
@@ -80,8 +79,6 @@ class RequerimientoServiceTest {
         return new AsignacionRequest(3L, Prioridad.ALTA, 2, inicio, fin, estado, "Observación");
     }
 
-    // ------------------------------------------------------------ código correlativo (HU03 CA1)
-
     @Test
     void generaCodigoCorrelativoConPrefijoDelTipo() {
         when(correlativoRepository.bloquearPorTipo("INCIDENCIA"))
@@ -89,8 +86,6 @@ class RequerimientoServiceTest {
 
         assertThat(servicio.generarCodigo(TipoRequerimiento.INCIDENCIA)).isEqualTo("INC-0057");
     }
-
-    // ------------------------------------------------------------ asignación (HU10, CP10)
 
     @Test
     void asignarRechazaFechaFinAnteriorAInicio() {
@@ -159,8 +154,6 @@ class RequerimientoServiceTest {
         assertThatThrownBy(() -> servicio.asignar(10L, asignacion(inicio, inicio, null), Fixtures.actor(coordinador)))
                 .isInstanceOf(ReglaNegocioException.class);
     }
-
-    // ------------------------------------------------------------ cambio de estado (HU11, CP11)
 
     private void asignarA(Usuario responsable, EstadoRequerimiento estado) {
         rq.planificar(responsable, Prioridad.MEDIA, 1, LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 2));
@@ -243,8 +236,6 @@ class RequerimientoServiceTest {
                 new CambioEstadoRequest(EstadoRequerimiento.CANCELADO, null), Fixtures.actor(analista)))
                 .isInstanceOf(AccesoDenegadoException.class);
     }
-
-    // ------------------------------------------------------------ detalle (HU08 CA3)
 
     @Test
     void analistaNoVeRequerimientosDeOtros() {

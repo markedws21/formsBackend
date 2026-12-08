@@ -7,7 +7,6 @@ import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Máquina de estados (HU11, CP11). */
 class EstadoRequerimientoTest {
 
     @ParameterizedTest

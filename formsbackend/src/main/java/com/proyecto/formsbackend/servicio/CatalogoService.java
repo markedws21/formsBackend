@@ -18,7 +18,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** CRUD genérico de los catálogos del formulario (HU15). */
 @Service
 public class CatalogoService {
 
@@ -34,7 +33,6 @@ public class CatalogoService {
         repositorios.put(TipoCatalogo.CANALES, canales);
     }
 
-    /** Convierte el segmento de la URL en un tipo de catálogo, o responde 404. */
     public TipoCatalogo resolverTipo(String ruta) {
         return TipoCatalogo.desdeRuta(ruta).orElseThrow(() -> new RecursoNoEncontradoException(
                 "No existe el catálogo '" + ruta + "'. Valores válidos: paises, direcciones, gerentes, cuentas, canales."));
@@ -76,10 +74,6 @@ public class CatalogoService {
         return CatalogoResponse.desdeEntidad(repo.save(elemento));
     }
 
-    /**
-     * Devuelve un elemento activo para usarlo en el formulario de registro.
-     * Los elementos desactivados se conservan en los RQ antiguos, pero no se pueden elegir en uno nuevo.
-     */
     @Transactional(readOnly = true)
     @SuppressWarnings("unchecked")
     public <T extends Catalogo> T obtenerActivo(TipoCatalogo tipo, Integer id) {

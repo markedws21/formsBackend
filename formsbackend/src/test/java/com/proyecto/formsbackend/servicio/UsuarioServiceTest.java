@@ -23,7 +23,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Gestión de usuarios (HU02, CP03). */
 @ExtendWith(MockitoExtension.class)
 class UsuarioServiceTest {
 

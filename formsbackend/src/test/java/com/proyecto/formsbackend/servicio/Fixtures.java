@@ -15,7 +15,6 @@ import com.proyecto.formsbackend.seguridad.UsuarioAutenticado;
 import org.springframework.test.util.ReflectionTestUtils;
 import java.time.LocalDateTime;
 
-/** Objetos de prueba para los tests unitarios (sin base de datos). */
 final class Fixtures {
 
     private Fixtures() {

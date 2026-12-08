@@ -2,7 +2,6 @@ package com.proyecto.formsbackend.modelo;
 
 import jakarta.persistence.*;
 
-/** Último número usado por tipo de requerimiento; se bloquea al generar un código nuevo. */
 @Entity
 @Table(name = "correlativo")
 public class Correlativo {
@@ -22,7 +21,6 @@ public class Correlativo {
         this.ultimo = ultimo;
     }
 
-    /** Incrementa el contador y devuelve el nuevo número. */
     public int siguiente() {
         ultimo = ultimo + 1;
         return ultimo;

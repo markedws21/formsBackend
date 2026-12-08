@@ -8,7 +8,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
-/** Usuario de la sesión actual; se obtiene en los controladores con {@code @AuthenticationPrincipal}. */
 public record UsuarioAutenticado(
         Long id,
         String email,

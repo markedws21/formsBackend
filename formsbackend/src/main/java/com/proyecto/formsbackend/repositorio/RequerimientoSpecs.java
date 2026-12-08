@@ -6,7 +6,6 @@ import org.springframework.data.jpa.domain.Specification;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Traduce un {@link FiltroRequerimiento} a condiciones JPA (HU07, HU09, HU14). */
 public final class RequerimientoSpecs {
 
     private RequerimientoSpecs() {
@@ -29,6 +28,9 @@ public final class RequerimientoSpecs {
             }
             if (f.responsableId() != null) {
                 condiciones.add(cb.equal(root.get("responsable").get("id"), f.responsableId()));
+            }
+            if (f.sinAsignar()) {
+                condiciones.add(cb.isNull(root.get("responsable")));
             }
             if (f.solicitanteId() != null) {
                 condiciones.add(cb.equal(root.get("solicitante").get("id"), f.solicitanteId()));

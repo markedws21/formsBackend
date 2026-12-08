@@ -21,7 +21,6 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-/** Cálculo de indicadores del dashboard (HU14, CP15). */
 class ReporteServiceTest {
 
     private final RequerimientoRepository requerimientos = mock(RequerimientoRepository.class);
@@ -54,7 +53,6 @@ class ReporteServiceTest {
         Requerimiento pendiente = rq(4, EstadoRequerimiento.PENDIENTE, null);
         conRequerimientos(List.of(terminado, enProceso, validacion, pendiente));
 
-        // Registrado el 01/12 a las 10:00; terminado 2 días y 12 horas después.
         HistorialEstado fin = new HistorialEstado(terminado, EstadoRequerimiento.VALIDACION,
                 EstadoRequerimiento.TERMINADO, dev1, null);
         ReflectionTestUtils.setField(fin, "fechaCambio", terminado.getFechaRegistro().plusHours(60));

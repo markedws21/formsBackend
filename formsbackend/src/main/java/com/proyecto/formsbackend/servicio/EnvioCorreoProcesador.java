@@ -5,10 +5,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-/**
- * Dispara el envío de correos fuera de la transacción del negocio:
- * en segundo plano tras el commit y, periódicamente, para reintentar los fallidos (HU12 CA2).
- */
 @Component
 public class EnvioCorreoProcesador {
 

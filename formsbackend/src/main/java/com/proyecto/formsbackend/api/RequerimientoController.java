@@ -9,7 +9,9 @@ import com.proyecto.formsbackend.api.dto.PaginaResponse;
 import com.proyecto.formsbackend.api.dto.RequerimientoDetalleResponse;
 import com.proyecto.formsbackend.api.dto.RequerimientoRequest;
 import com.proyecto.formsbackend.api.dto.RequerimientoResumenResponse;
+import com.proyecto.formsbackend.api.dto.ResumenBandejaResponse;
 import com.proyecto.formsbackend.config.OpenApiConfig;
+import com.proyecto.formsbackend.excepcion.DatosInvalidosException;
 import com.proyecto.formsbackend.modelo.EstadoRequerimiento;
 import com.proyecto.formsbackend.modelo.Plataforma;
 import com.proyecto.formsbackend.modelo.TipoRequerimiento;
@@ -139,11 +141,30 @@ public class RequerimientoController {
             @RequestParam(required = false) String codigo,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
+            @Parameter(description = "true: solo RQ sin responsable. No se combina con responsableId")
+            @RequestParam(defaultValue = "false") boolean sinAsignar,
             @ParameterObject @PageableDefault(size = 10, sort = "fechaRegistro", direction = Sort.Direction.DESC)
             Pageable pageable) {
-        FiltroRequerimiento filtro = new FiltroRequerimiento(estado, tipo, plataforma, paisId, responsableId,
-                null, desde, hasta, codigo);
-        return requerimientoService.bandeja(filtro, pageable);
+        return requerimientoService.bandeja(
+                filtroBandeja(estado, tipo, plataforma, paisId, responsableId, codigo, desde, hasta, sinAsignar),
+                pageable);
+    }
+
+    @GetMapping("/resumen")
+    @PreAuthorize("hasAnyRole('COORDINADOR', 'DESARROLLADOR')")
+    @Operation(summary = "Cantidades por estado para las tarjetas de la bandeja (HU09)",
+            description = "Acepta los mismos filtros que la bandeja, salvo estado y paginación. "
+                    + "'sinAsignar' cuenta los RQ sin responsable con esos filtros, ignorando responsableId.")
+    public ResumenBandejaResponse resumenBandeja(
+            @RequestParam(required = false) TipoRequerimiento tipo,
+            @RequestParam(required = false) Plataforma plataforma,
+            @RequestParam(required = false) Integer paisId,
+            @RequestParam(required = false) Long responsableId,
+            @RequestParam(required = false) String codigo,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
+        return requerimientoService.resumenBandeja(
+                filtroBandeja(null, tipo, plataforma, paisId, responsableId, codigo, desde, hasta, false));
     }
 
     @GetMapping("/{id}")
@@ -221,8 +242,18 @@ public class RequerimientoController {
                 .body(archivo.recurso());
     }
 
+    private static FiltroRequerimiento filtroBandeja(EstadoRequerimiento estado, TipoRequerimiento tipo,
+            Plataforma plataforma, Integer paisId, Long responsableId, String codigo, LocalDate desde,
+            LocalDate hasta, boolean sinAsignar) {
+        if (sinAsignar && responsableId != null) {
+            throw new DatosInvalidosException("No se puede filtrar por responsable y sin asignar a la vez.");
+        }
+        return new FiltroRequerimiento(estado, tipo, plataforma, paisId, responsableId, null, desde, hasta, codigo,
+                sinAsignar);
+    }
+
     private static FiltroRequerimiento filtroAnalista(EstadoRequerimiento estado, TipoRequerimiento tipo,
                                                       LocalDate desde, LocalDate hasta) {
-        return new FiltroRequerimiento(estado, tipo, null, null, null, null, desde, hasta, null);
+        return new FiltroRequerimiento(estado, tipo, null, null, null, null, desde, hasta, null, false);
     }
 }
