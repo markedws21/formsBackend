@@ -1,4 +1,3 @@
-# ---------- Compilación ----------
 FROM eclipse-temurin:17-jdk AS build
 WORKDIR /src
 COPY .mvn/ .mvn/
@@ -7,7 +6,6 @@ RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
 COPY src/ src/
 RUN ./mvnw -B -q package -DskipTests
 
-# ---------- Ejecución ----------
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 RUN groupadd --system luckyrq && useradd --system --gid luckyrq luckyrq \

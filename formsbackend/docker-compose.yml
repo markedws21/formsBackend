@@ -1,15 +1,3 @@
-# =====================================================================
-# LuckyRQ - Entorno local
-#
-#   Solo base de datos + correo (para ejecutar la API desde el IDE):
-#       docker compose up -d
-#
-#   Todo, incluida la API en un contenedor:
-#       docker compose --profile api up -d --build
-#
-# Al arrancar, la API aplica las migraciones Flyway y deja la BD lista
-# con el esquema, los catálogos y los usuarios demo (contraseña Lucky2026!).
-# =====================================================================
 services:
   postgres:
     image: postgres:17-alpine
@@ -30,7 +18,6 @@ services:
       timeout: 5s
       retries: 10
 
-  # Servidor SMTP de pruebas: captura todos los correos. Bandeja web en http://localhost:8025
   mailpit:
     image: axllent/mailpit:latest
     container_name: luckyrq-mailpit
