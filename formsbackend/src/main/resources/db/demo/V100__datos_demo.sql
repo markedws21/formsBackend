@@ -1,10 +1,3 @@
--- =====================================================================
--- LuckyRQ - Datos de demostración para desarrollo y pruebas.
--- Se cargan solo si spring.flyway.locations incluye classpath:db/demo
--- (activo por defecto; en producción usar FLYWAY_LOCATIONS=classpath:db/migration).
--- Contraseña de todos los usuarios: Lucky2026!
--- =====================================================================
-
 INSERT INTO usuario (nombres, apellidos, email, password_hash, rol_id, activo, fecha_creacion) VALUES
     ('Ana', 'Analista', 'analista1@luckyrq.test',
      '$2a$10$VW8GCpY8/PtzRRtBHIGV6OYtxBo.N8nsxmiStBHyS8AmC.l8nmtHK',
@@ -22,7 +15,6 @@ INSERT INTO usuario (nombres, apellidos, email, password_hash, rol_id, activo, f
      '$2a$10$VW8GCpY8/PtzRRtBHIGV6OYtxBo.N8nsxmiStBHyS8AmC.l8nmtHK',
      (SELECT id FROM rol WHERE nombre = 'ANALISTA'), FALSE, CURRENT_TIMESTAMP);
 
--- RQ-0001: pendiente, sin asignar.
 INSERT INTO requerimiento (codigo, tipo, plataforma, descripcion, pais_id, direccion_id, gerente_ic_id,
                            cuenta_id, canal_id, solicitante_id, responsable_id, estado, prioridad,
                            dias_desarrollo, fecha_inicio, fecha_fin, copia_correo, fecha_registro,
@@ -36,7 +28,6 @@ VALUES ('RQ-0001', 'RQ', 'WEB', 'Agregar el filtro por canal en el reporte de qu
         (SELECT id FROM usuario WHERE email = 'analista1@luckyrq.test'),
         NULL, 'PENDIENTE', NULL, NULL, NULL, NULL, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
--- RQ-0002: asignado a dev1 y en proceso.
 INSERT INTO requerimiento (codigo, tipo, plataforma, descripcion, pais_id, direccion_id, gerente_ic_id,
                            cuenta_id, canal_id, solicitante_id, responsable_id, estado, prioridad,
                            dias_desarrollo, fecha_inicio, fecha_fin, copia_correo, fecha_registro,
@@ -51,7 +42,6 @@ VALUES ('RQ-0002', 'RQ', 'APP', 'Mostrar la foto del exhibidor en el detalle de 
         (SELECT id FROM usuario WHERE email = 'dev1@luckyrq.test'),
         'EN_PROCESO', 'ALTA', 3, CURRENT_DATE, CURRENT_DATE + 3, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
--- INC-0001: incidencia de otro analista, pendiente.
 INSERT INTO requerimiento (codigo, tipo, plataforma, descripcion, pais_id, direccion_id, gerente_ic_id,
                            cuenta_id, canal_id, solicitante_id, responsable_id, estado, prioridad,
                            dias_desarrollo, fecha_inicio, fecha_fin, copia_correo, fecha_registro,

@@ -1,12 +1,7 @@
--- =====================================================================
--- LuckyRQ - Datos base que necesita el sistema para funcionar.
--- =====================================================================
-
 INSERT INTO rol (nombre) VALUES ('ANALISTA'), ('COORDINADOR'), ('DESARROLLADOR');
 
 INSERT INTO correlativo (tipo, ultimo) VALUES ('RQ', 0), ('INCIDENCIA', 0);
 
--- Catálogos iniciales (el coordinador puede mantenerlos desde /api/catalogos).
 INSERT INTO pais (nombre) VALUES ('Perú'), ('Ecuador'), ('Colombia');
 
 INSERT INTO direccion (nombre) VALUES
@@ -29,7 +24,6 @@ INSERT INTO canal (nombre) VALUES
     ('Mayoristas'),
     ('Bodegas');
 
--- Coordinador inicial. Contraseña: Lucky2026!  (cambiarla en producción)
 INSERT INTO usuario (nombres, apellidos, email, password_hash, rol_id, activo, fecha_creacion)
 VALUES ('Coordinador', 'LuckyRQ', 'coordinador@luckyrq.test',
         '$2a$10$VW8GCpY8/PtzRRtBHIGV6OYtxBo.N8nsxmiStBHyS8AmC.l8nmtHK',
